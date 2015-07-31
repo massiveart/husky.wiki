@@ -3,8 +3,16 @@
 Hereafter are some ideas and concepts - mainly by Erfan Ebrahimnia - which should guide the further development of the husky-framework. Most points just mention what should be improved or added and not how a possible implementation could look like. If you have further visionary ideas or some concrete implementation at hand, feel free to extend this document.
 
 ## 1 .Events
+Aura-events, which are global, are at the moment the only way to have a communication between two components.
+Current evils: Pollution of the event-space, parent-component has to communicate globally with its children. Global-event-handling is implemented in every component. The complexity of calling the callbacks for global events is Θ(n) where 'n' is the number of events and we are creating a lot of global events
 
 ### 1.1 Component-based events
+It'd be nice to have the possibility to listen for events of a specific component and not just registering a string with `sandbox.on`. This could happen with returning a 'component'-object after `sandbox.start`. This 'component'-object would have methods for registering callbacks and for triggering functionality within the started component. Such a start could look something like this:
+
+`this.sandbox.start([{name: 'overlay@husky'}]).then(function(component) {
+    component.on('close', this.closeCallback.bind(this);
+    component.on('open', this.openCallback.bind(this);
+}.bind(this)`
 
 ### 1.2 Global events
 
