@@ -53,6 +53,26 @@ In addition to the methods above the framework could provide methods like `preRe
 
 This default methods (hooks) would lead to better code quality, as an author of a new component could adapt her- or himself on these methods.
 
-## 3. State-machines
+The calls of these default methods would have to be implemented within the cor of Aura.
+
+## 3. State-machine
+An other way to improve code quality are state-machines. For example within the navigation-component we distinguish between "minimized" an "maximized" with a lot of if-statements. With state-machines we could handle this scenario more elegantly. In the navigation component this could look something like this:
+
+```
+this.statemachine = this.sandbox.statemachine.create({
+    states: ['maximized', 'minimized', 'invisible'],
+    start: 'maximized'
+});
+
+this.statemachine.on('maximized > minimized', this.callbackFromMaxToMin.bind(this));
+this.statemachine.on('> minimized', this.callbackToMin.bind(this));
+this.statemachine.on('invisible >', this.callbackFromInvisible.bind(this));
+```
+
+In, for example, a click-handler you could the just call
+```
+this.statemachine.change('minimized');
+```
+And  the corresponding callbacks get executed.
 
 ## 4. Small improvements
