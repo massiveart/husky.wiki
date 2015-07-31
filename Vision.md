@@ -8,7 +8,9 @@ Hereafter are some ideas and concepts - mainly by Erfan Ebrahimnia - which shoul
 
 ### 1.2 Global events
 
-## 2. Hooks
+## 2. Extensions
+
+## 3. Services
 
 ## 3. State-machines
 
