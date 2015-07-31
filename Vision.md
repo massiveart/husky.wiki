@@ -21,6 +21,7 @@ this.sandbox.start([{name: 'overlay@husky'}]).then(function(component) {
 Moreover the component-objects could be stored so other components can request the components-objects. For example: Lets assume we have a overlay-component and a navigation-component on our page, which both are not parents or children of each other. The overlay-component can now call something like `var navigation = this.sandbox.component.get('husky.navigation.navigationName');`. With the `navigation`-object the overlay can then register callbacks for events of the navigation-component with the name "navigationName". To achieve this components first need to have a name which could also be handled via extensions.
 
 ### 1.2 Global events
+Although component-based-events would be a great thing, we will still need global ones. But at the moment we abuse global events for local purposes. Moreover the fact that we implement `instanceName` and `createEventname` is not exactly optimal. As mentioned above the functionality of `instanceName` should be handled within a extension. Apart from that, global events shouldn't need an instanceName. If you encounter yourself using an instanceName for global events you should probably think about using component-based-events. Global events should be completely decoupled from the component which emitted it. An example for a global event would be 'user.permissions.changed'.
 
 ## 2. Extensions
 
