@@ -29,6 +29,20 @@ Like with global events, we use extensions in a misleading way. Extensions shoul
 A lot of what we now use as an extension would be better when implemented as a service.
 
 ## 3. Services
+Services are singleton-classes which provide methods used by different components. An example of a service would be a class which formats text (cropping etc.). These type of functionality is now mostly implemented in the util-extension.
+
+These services could be used by the components via require-js or better via a service-extension (acts kind of like the dependency-injection-container in symfony2). Registering a service could look something like: 
+
+```
+app.sandbox.service.register('text-formatter', TextFormatter);
+```
+where `TextFormatter` is the constructor of the class.
+
+Within a component you could use this service with:
+```
+var formatter = this.sandbox.services.get('text-formatter');
+```
+The service extension has to ensure that only one instance of the service-class gets created.
 
 ## 3. State-machines
 
