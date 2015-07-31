@@ -76,3 +76,7 @@ this.statemachine.change('minimized');
 And  the corresponding callbacks get executed.
 
 ## 4. Small improvements
+- Have all files of a component (main.js, scss, demo, etc.) in one folder
+- Override jQuery's remove method and call sandbox.stop before remove a dom-element
+- There is a `remove` method in Aura (gets called before a component gets destroyed) - use it!
+- Remove globally set dom-events
