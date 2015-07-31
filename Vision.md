@@ -18,6 +18,8 @@ this.sandbox.start([{name: 'overlay@husky'}]).then(function(component) {
 
 `this.component` could be added to every aura-component via an extension and automatically passed to the starter via a deferred. In your the example the overlay-component could then just emit a component-based (local) event with `this.component.emit('open')`.
 
+Moreover the component-objects could be stored so other components can request the components-objects. For example: Lets assume we have a overlay-component and a navigation-component on our page, which both are not parents or children of each other. The overlay-component can now call something like `var navigation = this.sandbox.component.get('husky.navigation.navigationName');`. To achieve this components need a name which could also be handled via extensions.
+
 ### 1.2 Global events
 
 ## 2. Extensions
