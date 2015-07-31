@@ -55,7 +55,7 @@ This default methods (hooks) would lead to a better code quality, as an author o
 
 The calls of these default methods would have to be implemented within the core of Aura.
 
-## 3. State-machine
+## 3. State-machines
 An other way to improve code quality are state-machines. For example within the navigation-component we distinguish between "minimized" an "maximized" with a lot of if-statements. With state-machines we could handle this scenario more elegantly. In the navigation-component this could look something like this:
 
 ```
