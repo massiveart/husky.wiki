@@ -7,7 +7,7 @@ Aura-events, which are global, are at the moment the only way to have a communic
 Current evils: Pollution of the event-space, parent-component has to communicate globally with its children. Global-event-handling is implemented in every component. The complexity of calling the callbacks for global events is Θ(n) where 'n' is the number of events and we are creating a lot of global events
 
 ### 1.1 Component-based events
-It'd be nice to have the possibility to listen for events of a specific component and not just registering a string with `sandbox.on`. This could happen with returning a 'component'-object after `sandbox.start`. This 'component'-object would have methods for registering callbacks and for triggering functionality within the started component. Such a start could look something like this:
+It'd be nice to have the possibility to listen for events of a specific component and not just register a string with `sandbox.on`. This could happen with returning a 'component'-object after `sandbox.start`. This 'component'-object would have methods for registering callbacks and for triggering functionality within the started component. Such a start could look something like this:
 
 ```
 this.sandbox.start([{name: 'overlay@husky'}]).then(function(component) {
@@ -18,7 +18,7 @@ this.sandbox.start([{name: 'overlay@husky'}]).then(function(component) {
 
 `this.component` could be added to every aura-component via an extension and automatically passed to the starter via a deferred. In your the example the overlay-component could then just emit a component-based (local) event with `this.component.emit('open')`.
 
-Moreover the component-objects could be stored so other components can request the components-objects. For example: Lets assume we have a overlay-component and a navigation-component on our page, which both are not parents or children of each other. The overlay-component can now call something like `var navigation = this.sandbox.component.get('husky.navigation.navigationName');`. To achieve this components need a name which could also be handled via extensions.
+Moreover the component-objects could be stored so other components can request the components-objects. For example: Lets assume we have a overlay-component and a navigation-component on our page, which both are not parents or children of each other. The overlay-component can now call something like `var navigation = this.sandbox.component.get('husky.navigation.navigationName');`. With the `navigation`-object the overlay can then register callbacks for events of the navigation-component with the name "navigationName". To achieve this components first need to have a name which could also be handled via extensions.
 
 ### 1.2 Global events
 
