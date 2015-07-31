@@ -3,7 +3,7 @@
 Hereafter are some ideas and concepts - mainly by Erfan Ebrahimnia - which should guide the further development of the husky-framework. Most points just mention what should be improved or added and not how a possible implementation could look like. If you have further visionary ideas or some concrete implementation at hand, feel free to extend this document.
 
 ## 1 .Events
-Aura-events, which are global, are at the moment the only way to have a communication between two components.
+Aura-events, which are global, are at the moment the only way to establish a communication between two components.
 Current evils: Pollution of the event-space, parent-component has to communicate globally with its children. Global-event-handling is implemented in every component. The complexity of calling the callbacks for global events is Θ(n) where 'n' is the number of events and we are creating a lot of global events
 
 ### 1.1 Component-based events
@@ -43,6 +43,15 @@ Within a component you could use this service with:
 var formatter = this.sandbox.services.get('text-formatter');
 ```
 The service extension has to ensure that only one instance of the service-class gets created.
+
+## 4. Default methods and hooks
+In most of our components we kind of use the same methods in almost the same places. We would definitely profit from more default methods. At the moment only the method `initialize` gets automatically called.
+
+Methods like `render`, `bindDomEvents`, `bindCustomEvents` could be automatically called by the framework and also have a default implementation. For example the render method could by default look if the component has a template property specified and if so renders the template into this.$el
+
+In addition to the methods above the framework could provide methods like `preRender`, `postRender` (after rendering and before placing into the DOM), `postDisplay` (after placing the template into the dom).
+
+This default methods (hooks) would lead to better code quality, as an author of a new component could adapt her- or himself on these methods.
 
 ## 3. State-machines
 
