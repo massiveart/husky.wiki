@@ -9,10 +9,10 @@ Current evils: Pollution of the event-space, parent-component has to communicate
 ### 1.1 Component-based events
 It'd be nice to have the possibility to listen for events of a specific component and not just registering a string with `sandbox.on`. This could happen with returning a 'component'-object after `sandbox.start`. This 'component'-object would have methods for registering callbacks and for triggering functionality within the started component. Such a start could look something like this:
 
-`this.sandbox.start([{name: 'overlay@husky'}]).then(function(component) {
-    component.on('close', this.closeCallback.bind(this);
-    component.on('open', this.openCallback.bind(this);
-}.bind(this)`
+`this.sandbox.start([{name: 'overlay@husky'}]).then(function(component) {`
+`    component.on('close', this.closeCallback.bind(this);`
+`    component.on('open', this.openCallback.bind(this);`
+`}.bind(this)`
 
 ### 1.2 Global events
 
