@@ -11,6 +11,9 @@ Additionally view-decorators can be customized by the datagrid options.viewOptio
 ## External decorators
 Well, two view-decorators and one pagination-decorator aren't that highly customizable. But here's the point; the datagrid allows you to use your awesome, non-default, self-programmed decorators.
 
+Heres what you need to know, if your planning to write your own datagrid-decorator!
+Also, there are already bundle-specific external-decorators in contact-bundle (card-view) and media-bundle (masonry-view) which could be helpful while reaching for your (decorator-)dreams.
+
 ### Integration
 Providing an external decorator to the datagrid isn't that hard. Basically there ara 3 steps before you can start implementing your decorator;
 
