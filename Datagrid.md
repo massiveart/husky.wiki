@@ -33,6 +33,15 @@ Decorators are loaded by require.js on demand. Therefore it is necessary to regi
 
 To use your decorator, simply set the options.view-property of your datagrid to your require-path.
 
+	this.sandbox.sulu.initListToolbarAndList.call(this, 'key', 'fields',
+		{
+			// toolbar-options
+		},
+		{
+			// datagrid-options
+			view: UserSettingsManager.getMediaListView(),
+		}
+	);
 
 ### Implementation
 As you might have suspected, your decorator file has to implement a few methods which are used by the datagrid.
