@@ -12,12 +12,14 @@ Additionally view-decorators can be customized by the datagrid options.viewOptio
 Well, two view-decorators and one pagination-decorator aren't that highly customizable. But here's the point; the datagrid allows you to use your awesome, non-default, self-programmed decorators.
 
 ### Integration
-Providing an external decorator to the datagrid isn't that hard. Basically there ara 3 steps before you can start implementing your decorator; 
-* create the decorator file
+Providing an external decorator to the datagrid isn't that hard. Basically there ara 3 steps before you can start implementing your decorator;
+
+* **create the decorator file**
 
 A datagrid decorator is a simple javascript-file in its own folder. The recommended path to the decorator file is
 _"js/components/example-decorator/example-view.js"_
-* define the path to your decorator
+
+* **define the path to your decorator**
 
 Decorators are loaded by require.js on demand. Therefore it is necessary to register a require-path to the decorator file before the datagrid can load it.
 
@@ -27,7 +29,10 @@ Decorators are loaded by require.js on demand. Therefore it is necessary to regi
         }
     });
 
-* pass the decorator to the datagrid
+* **pass the decorator to the datagrid**
+
+To use your decorator, simply set the options.view-property of your datagrid to your require-path.
+
 
 ### Implementation
 As you might have suspected, your decorator file has to implement a few methods which are used by the datagrid.
