@@ -18,11 +18,13 @@ A datagrid decorator is a simple javascript-file in its own folder. The recommen
 _"js/components/example-decorator/example-view.js"_
 * define the path to your decorator
 Decorators are loaded by require.js on demand. Therefore it is necessary to register a require-path to the decorator file before the datagrid can load it.
-    require.config({
-        paths: {
-            'datagrid/decorators/example-view': '../../suluexample/js/components/example-decorator/example-view'
-        }
-    });
+`
+require.config({
+    paths: {
+        'datagrid/decorators/example-view': '../../suluexample/js/components/example-decorator/example-view'
+    }
+});
+`
 * pass the decorator to the datagrid
 
 ### Implementation
