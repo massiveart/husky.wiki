@@ -14,7 +14,7 @@ Well, two view-decorators and one pagination-decorator aren't that highly custom
 As you might have suspected, your decorator file has to implement a few methods which are used by the datagrid. This is the recommended basic structure of an view-decorator file (methods which are used b< the datagrid are marked):
 
 
-`	/**
+	/**
 	 * @class ExampleView (Datagrid Decorator)
 	 * @constructor
 	 *
@@ -175,4 +175,3 @@ As you might have suspected, your decorator file has to implement a few methods 
 			}
 		};
 	});
-`
