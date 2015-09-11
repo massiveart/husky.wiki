@@ -14,165 +14,165 @@ Well, two view-decorators and one pagination-decorator aren't that highly custom
 As you might have suspected, your decorator file has to implement a few methods which are used by the datagrid. This is the recommended basic structure of an view-decorator file (methods which are used b< the datagrid are marked):
 
 `
-/**
- * @class ExampleView (Datagrid Decorator)
- * @constructor
- *
- * @param {Object} [viewOptions] Configuration object
- *
- * @param {Boolean} [rendered] property used by the datagrid-main class
- * @param {Function} [initialize] function which gets called once at the start of the view
- * @param {Function} [render] function to render data
- * @param {Function} [addRecord] function to add a new record to the grid
- * @param {Function} [removeRecord] function to remove an existing record from the grid
- * @param {Function} [extendOptions] function to extend the decorator options
- * @param {Function} [selectRecord] function to select an existing record
- * @param {Function} [deselectRecord] function to deselct an existing record
- * @param {Function} [deselectAllRecords] function to deselect all existing records
- * @param {Function} [destroy] function to destroy the view and unbind events
- */
- 
-define(function() {
+	/**
+	 * @class ExampleView (Datagrid Decorator)
+	 * @constructor
+	 *
+	 * @param {Object} [viewOptions] Configuration object
+	 *
+	 * @param {Boolean} [rendered] property used by the datagrid-main class
+	 * @param {Function} [initialize] function which gets called once at the start of the view
+	 * @param {Function} [render] function to render data
+	 * @param {Function} [addRecord] function to add a new record to the grid
+	 * @param {Function} [removeRecord] function to remove an existing record from the grid
+	 * @param {Function} [extendOptions] function to extend the decorator options
+	 * @param {Function} [selectRecord] function to select an existing record
+	 * @param {Function} [deselectRecord] function to deselct an existing record
+	 * @param {Function} [deselectAllRecords] function to deselect all existing records
+	 * @param {Function} [destroy] function to destroy the view and unbind events
+	 */
+	 
+	define(function() {
 
-    'use strict';
+		'use strict';
 
-    var defaults = {
-            // define your default options here
-        },
+		var defaults = {
+				// define your default options here
+			},
 
-        constants = {
-            // define your constants (e.g. dom-selectors) here
-        },
+			constants = {
+				// define your constants (e.g. dom-selectors) here
+			},
 
-        templates = {
-            // define your underscore-templates here
-        },
+			templates = {
+				// define your underscore-templates here
+			},
 
-        /**
-         * Apply datagrid-content-filters on the given record column by column
-         * datagrid-content-filters are used to format the raw database-values (e.g. size)
-         * @param record
-         * @returns {*}
-         */
-        processContentFilters = function(record) {
-            var item = this.sandbox.util.extend(false, {}, record);
-            this.datagrid.matchings.forEach(function(matching) {
-                var argument = (matching.type === this.datagrid.types.THUMBNAILS) ? this.options.imageFormat : '';
-                item[matching.attribute] = this.datagrid.processContentFilter.call(
-                    this.datagrid,
-                    matching.attribute,
-                    item[matching.attribute],
-                    matching.type,
-                    argument
-                );
-            }.bind(this));
-            return item;
-        },
+			/**
+			 * Apply datagrid-content-filters on the given record column by column
+			 * datagrid-content-filters are used to format the raw database-values (e.g. size)
+			 * @param record
+			 * @returns {*}
+			 */
+			processContentFilters = function(record) {
+				var item = this.sandbox.util.extend(false, {}, record);
+				this.datagrid.matchings.forEach(function(matching) {
+					var argument = (matching.type === this.datagrid.types.THUMBNAILS) ? this.options.imageFormat : '';
+					item[matching.attribute] = this.datagrid.processContentFilter.call(
+						this.datagrid,
+						matching.attribute,
+						item[matching.attribute],
+						matching.type,
+						argument
+					);
+				}.bind(this));
+				return item;
+			},
 
-    return {
+		return {
 
-        /**
-         * Initializes the view, gets called only once
-         * @param {Object} context The context of the datagrid class
-         * @param {Object} options The options used by the view
-         */
-        initialize: function(context, options) {
-            this.datagrid = context;
-            this.sandbox = this.datagrid.sandbox;
-            this.options = this.sandbox.util.extend(true, {}, defaults, options);
-			
-			this.rendered = false;
-        },
+			/**
+			 * Initializes the view, gets called only once
+			 * @param {Object} context The context of the datagrid class
+			 * @param {Object} options The options used by the view
+			 */
+			initialize: function(context, options) {
+				this.datagrid = context;
+				this.sandbox = this.datagrid.sandbox;
+				this.options = this.sandbox.util.extend(true, {}, defaults, options);
+				
+				this.rendered = false;
+			},
 
 
-        /**
-         * Method to render this view
-         * @param data object containing the data which is rendered
-         * @param $container dom-element of the datagrid
-         */
-        render: function(data, $container) {
-			this.$el = this.sandbox.dom.createElement('<div class="decorator-container"/>');
-			this.sandbox.dom.append($container, this.$el);
-			
-            this.renderRecords(data.embedded);
-            this.rendered = true;
-        },
+			/**
+			 * Method to render this view
+			 * @param data object containing the data which is rendered
+			 * @param $container dom-element of the datagrid
+			 */
+			render: function(data, $container) {
+				this.$el = this.sandbox.dom.createElement('<div class="decorator-container"/>');
+				this.sandbox.dom.append($container, this.$el);
+				
+				this.renderRecords(data.embedded);
+				this.rendered = true;
+			},
 
-        /**
-         * Parses the data and passes it item by item to a render function
-         * @param records {Array} array with records to render
-         */
-        renderRecords: function(records) {
-            this.sandbox.util.foreach(records, function(record) {
-                var item = processContentFilters.call(this, record);
-				// render the item to the dom
-            }.bind(this));
-        },
+			/**
+			 * Parses the data and passes it item by item to a render function
+			 * @param records {Array} array with records to render
+			 */
+			renderRecords: function(records) {
+				this.sandbox.util.foreach(records, function(record) {
+					var item = processContentFilters.call(this, record);
+					// render the item to the dom
+				}.bind(this));
+			},
 
-        /**
-         * Takes an object with options and extends the current ones
-         * @param options {Object} new options to merge to the current ones
-         */
-        extendOptions: function(options) {
-            this.options = this.sandbox.util.extend(true, {}, this.options, options);
-        },
+			/**
+			 * Takes an object with options and extends the current ones
+			 * @param options {Object} new options to merge to the current ones
+			 */
+			extendOptions: function(options) {
+				this.options = this.sandbox.util.extend(true, {}, this.options, options);
+			},
 
-        /**
-         * Destroys the view
-         */
-        destroy: function() {
-            // unbind your events here
-            this.sandbox.dom.remove(this.$el);
-        },
+			/**
+			 * Destroys the view
+			 */
+			destroy: function() {
+				// unbind your events here
+				this.sandbox.dom.remove(this.$el);
+			},
 
-        /**
-         * Adds a record to the view
-         * @param record
-         */
-        addRecord: function(record) {
-            this.renderRecords([record]);
-        },
+			/**
+			 * Adds a record to the view
+			 * @param record
+			 */
+			addRecord: function(record) {
+				this.renderRecords([record]);
+			},
 
-        /**
-         * Removes a data record from the view
-         * @param recordId {Number|String} the records identifier
-         * @returns {Boolean} true if deleted succesfully
-         */
-        removeRecord: function(recordId) {
-            if (/* record with recordId exists */) {
-				// remove record from dom
-                this.datagrid.removeRecord.call(this.datagrid, recordId);
-                return true;
-            }
-            return false;
-        },
+			/**
+			 * Removes a data record from the view
+			 * @param recordId {Number|String} the records identifier
+			 * @returns {Boolean} true if deleted succesfully
+			 */
+			removeRecord: function(recordId) {
+				if (/* record with recordId exists */) {
+					// remove record from dom
+					this.datagrid.removeRecord.call(this.datagrid, recordId);
+					return true;
+				}
+				return false;
+			},
 
-        /**
-         * Selects an item with a given id
-         * @param id {Number|String} the id of the item
-         */
-        selectRecord: function(id) {
-            // select record in dom
-            this.datagrid.setItemSelected.call(this.datagrid, id);
-        },
+			/**
+			 * Selects an item with a given id
+			 * @param id {Number|String} the id of the item
+			 */
+			selectRecord: function(id) {
+				// select record in dom
+				this.datagrid.setItemSelected.call(this.datagrid, id);
+			},
 
-        /**
-         * Deselect an item with a given id
-         * @param id {Number|String} the id of the item
-         */
-        deselectRecord: function(id) {
-            // deselect record in dom
-            this.datagrid.setItemUnselected.call(this.datagrid, id);
-        },
+			/**
+			 * Deselect an item with a given id
+			 * @param id {Number|String} the id of the item
+			 */
+			deselectRecord: function(id) {
+				// deselect record in dom
+				this.datagrid.setItemUnselected.call(this.datagrid, id);
+			},
 
-        /**
-         * Deselect all items
-         */
-        deselectAllRecords: function() {
-            this.sandbox.util.each(this.$items, function(id) {
-                this.deselectRecord(Number(id));
-            }.bind(this));
-        }
-    };
-});
+			/**
+			 * Deselect all items
+			 */
+			deselectAllRecords: function() {
+				this.sandbox.util.each(this.$items, function(id) {
+					this.deselectRecord(Number(id));
+				}.bind(this));
+			}
+		};
+	});
 `
