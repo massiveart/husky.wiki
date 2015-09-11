@@ -14,10 +14,15 @@ Well, two view-decorators and one pagination-decorator aren't that highly custom
 ### Integration
 Providing an external decorator to the datagrid isn't that hard. Basically there ara 3 steps before you can start implementing your decorator; 
 * create the decorator file
-A datagrid decorator is a simple javascript-file in its own folder. The recommended path to the decorator file is _"js/components/example-decorator/example-view.js"_
+A datagrid decorator is a simple javascript-file in its own folder. The recommended path to the decorator file is
+_"js/components/example-decorator/example-view.js"_
 * define the path to your decorator
 Decorators are loaded by require.js on demand. Therefore it is necessary to register a require-path to the decorator file before the datagrid can load it.
-
+    require.config({
+        paths: {
+            'datagrid/decorators/example-view': '../../suluexample/js/components/example-decorator/example-view'
+        }
+    });
 * pass the decorator to the datagrid
 
 ### Implementation
