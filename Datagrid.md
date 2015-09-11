@@ -11,7 +11,12 @@ Additionally view-decorators can be customized by the datagrid options.viewOptio
 ## External decorators
 Well, two view-decorators and one pagination-decorator aren't that highly customizable. But here's the point; the datagrid allows you to use your awesome non-default, self-programmed decorators.
 
-As you might have suspected, your decorator file has to implement a few methods which are used by the datagrid. This is the recommended basic structure of an view-decorator file (methods which are used b< the datagrid are marked):
+### Integration
+
+
+### Decorator File
+As you might have suspected, your decorator file has to implement a few methods which are used by the datagrid.
+This is the recommended basic structure of an view-decorator file (methods which are used by the datagrid are mentioned at the beginning of the code block):
 
 
 	/**
