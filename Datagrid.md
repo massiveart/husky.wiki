@@ -139,8 +139,9 @@ This is the recommended basic structure of an **view-decorator file** (methods w
 			/**
 			 * Parses the data and passes it item by item to a render function
 			 * @param records {Array} array with records to render
+			 * @param appendAtBottom
 			 */
-			renderRecords: function(records) {
+			renderRecords: function(records, appendAtBottom) {
 				this.sandbox.util.foreach(records, function(record) {
 					var item = processContentFilters.call(this, record);
 					// render the item to the dom
@@ -166,9 +167,10 @@ This is the recommended basic structure of an **view-decorator file** (methods w
 			/**
 			 * Adds a record to the view
 			 * @param record
+                         * @param appendAtBottom
 			 */
-			addRecord: function(record) {
-				this.renderRecords([record]);
+			addRecord: function(record, appendAtBottom) {
+				this.renderRecords([record], appendAtBottom);
 			},
 
 			/**
