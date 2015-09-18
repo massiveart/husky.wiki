@@ -19,8 +19,8 @@ Providing an external decorator to the datagrid isn't that hard. Basically there
 
 * **create the decorator file**
 
-A datagrid decorator is a simple javascript-file in its own folder. The recommended path to the decorator file is
-_"js/components/example-decorator/example-view.js"_
+A datagrid decorator is a simple javascript-file in its own folder. The recommended path to a view-decorator file is _"js/components/example-view/example-view.js"_.
+As you can guess, the recommenden path to a pagination-decorator is _"js/components/example-pagination/example-pagination.js"_.
 
 * **define the path to your decorator**
 
@@ -28,13 +28,14 @@ Decorators are loaded by require.js on demand. Therefore it is necessary to regi
 
     require.config({
         paths: {
-            'datagrid/decorators/example-view': '../../suluexample/js/components/example-decorator/example-view'
+            'datagrid/decorators/example-view': '../../suluexample/js/components/example-view/example-view'
+            'datagrid/decorators/example-pagination': '../../suluexample/js/components/example-pagination/example-pagination'
         }
     });
 
 * **pass the decorator to the datagrid**
 
-To use your decorator, simply set the options.view-property of your datagrid to your require-path.
+To use your decorator, simply set the options.view/options.pagination-property of your datagrid to your require-path.
 
 	this.sandbox.sulu.initListToolbarAndList.call(this, 'key', 'fields',
 		{
@@ -42,7 +43,8 @@ To use your decorator, simply set the options.view-property of your datagrid to 
 		},
 		{
 			// datagrid-options
-			view: UserSettingsManager.getMediaListView(),
+			view: 'datagrid/decorators/example-view'
+                        pagination: 'datagrid/decorators/example-pagination'
 		}
 	);
 
@@ -213,5 +215,87 @@ This is the recommended basic structure of an **view-decorator file** (methods w
 					this.deselectRecord(Number(id));
 				}.bind(this));
 			}
+		};
+	});
+
+Analogically this is the recommended basic structure of an **pagination-decorator file**:
+
+	/**
+	 * @class InfiniteScrollPagination (Datagrid Decorator)
+	 * @constructor
+	 *
+	 * @param {Object} [paginationOptions] Configuration object
+	 * @param {Number} [options.limit] Data records per page
+	 *
+	 * @param {Function} [initialize] function which gets called once at the start of the view
+	 * @param {Function} [render] function to render data
+	 * @param {Function} [getHeight] function which returns the height of the pagination
+	 * @param {Function} [getLimit] function which returns the height of the pagination
+	 * @param {Function} [destroy] function to destroy the pagination and unbind events
+	 */
+	 
+	define(function() {
+
+		'use strict';
+
+		var defaults = {
+				// define your default options here
+			},
+
+			constants = {
+				// define your constants (e.g. dom-selectors) here
+			},
+
+			templates = {
+				// define your underscore-templates here
+			};
+
+		return {
+
+			/**
+			 * Initializes the pagination
+			 * @param {Object} context The context of the datagrid
+			 * @param {Object} options The options used by this pagination
+			 */
+			initialize: function(context, options) {
+				this.datagrid = context;
+				this.sandbox = this.datagrid.sandbox;
+				this.options = this.sandbox.util.extend(true, {}, defaults, options);
+			},
+
+			* Method to render the pagination
+			 * @param data object containing the data which is rendered
+			 * @param $container dom-element of the datagrid
+			 */
+			render: function(data, $container) {
+				this.$el = this.sandbox.dom.createElement('<div class="pagination-container"/>');
+				this.data = data;
+				
+				// render your pagination and bind your events
+			},
+			
+			/**
+			 * Returns the total height of the pagination
+			 * @returns {number}
+			 */
+			getHeight: function() {
+				// return the height of your pagination-container
+			},
+			
+			/**
+			 * Returns the pagination page size
+			 * @returns {Number} current limit
+			 */
+			getLimit: function() {
+				return this.options.limit;
+			},
+
+			/**
+			 * Destroys the pagination
+			 */
+			destroy: function() {
+				// unbind your events here
+				this.sandbox.dom.remove(this.$el);
+			},
 		};
 	});
