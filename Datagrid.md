@@ -53,7 +53,6 @@ As you might have suspected, your decorator file has to implement a few methods 
 
 This is the recommended basic structure of an **view-decorator file** (methods which are used by the datagrid are mentioned at the beginning of the code block):
 
-
 	/**
 	 * @class ExampleView (Datagrid Decorator)
 	 * @constructor
